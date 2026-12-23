@@ -1,0 +1,67 @@
+{
+  "cfg": {
+    "N": [
+      16,
+      36,
+      64,
+      100,
+      196
+    ],
+    "M": [
+      200,
+      1000
+    ],
+    "seeds": [
+      11,
+      23,
+      37,
+      51,
+      79
+    ],
+    "T": 4.0
+  },
+  "machine": {
+    "os": "Darwin",
+    "arch": "arm64",
+    "python": "3.9.25",
+    "numpy": "2.0.1",
+    "utc": "2026-12-23T04:11:10Z",
+    "source": {
+      "__init__.py": "f04fef168afa",
+      "__main__.py": "64f2b28b7306",
+      "blind.py": "145ed3551cee",
+      "bridges.py": "8663e7fcfa73",
+      "closure.py": "a08110d9d0f2",
+      "coupled.py": "23fc0cdce4ca",
+      "data.py": "e143af21fc96",
+      "exchange.py": "48cebc6d6084",
+      "figures.py": "3bbd2b162ac5",
+      "gpucheck.py": "987c7c026373",
+      "graph.py": "76eacbd02146",
+      "highdim.py": "50bda5668c20",
+      "invdata.py": "01e6b97b9bc2",
+      "inverse.py": "f7bcb9a2af09",
+      "io.py": "9c650f994731",
+      "latency.py": "cb6465b9a2c9",
+      "models.py": "7be4b44c47fb",
+      "phase.py": "7065c696c21b",
+      "physics.py": "92279da3ca3b",
+      "proposals.py": "60c034ba0800",
+      "publish.py": "90f5a15148d0",
+      "reference.py": "033adc7f72ac",
+      "samplebench.py": "fe635e732272",
+      "scaling.py": "0c49de0419ff",
+      "signed.py": "87716d1eac46",
+      "size_transfer.py": "94e8bcf02298",
+      "statistics.py": "8c6f03e29c79",
+      "train.py": "995c627021c6",
+      "transfer.py": "037de3265108",
+      "votes.py": "12742696df04"
+    },
+    "torch": "2.8.0",
+    "cuda": null,
+    "threads": 1,
+    "gpu": null
+  },
+  "seconds": 34.430268375
+}

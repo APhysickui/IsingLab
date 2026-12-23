@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=65"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "isinglab"
+version = "0.1.0"
+description = "A reproducible lab for inference, sampling and inverse Ising on graphs"
+requires-python = ">=3.9"
+dependencies = ["numpy>=1.24","networkx>=3.0","torch>=2.1","scipy>=1.9","matplotlib>=3.6","pandas>=2.0"]
+
+[project.optional-dependencies]
+studio = ["streamlit>=1.69,<2"]
+test = ["playwright>=1.40", "pytest>=7"]
+
+[project.scripts]
+isinglab = "isinglab.__main__:main"
+
+[tool.setuptools]
+packages = ["isinglab"]
+
+[tool.setuptools.package-data]
+isinglab = ["native.cpp","regular.inc"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.ruff.lint.per-file-ignores]
+"scripts/check_parity.py" = ["E402"]

@@ -1,0 +1,46 @@
+{
+  "sha256": {
+    "S117_votes.csv": "47fb67fc74300d47636c1f35f0a7e161f9eb086b55bd2e06ccc02acb4d861b15",
+    "S117_rollcalls.csv": "f51a705966033fe70c2352f13e15cfe4ca0afa6601f25b8105d55ff821a3a935"
+  },
+  "records": 95238,
+  "ids": 104,
+  "panel": 99,
+  "voted": 91623,
+  "eligible": 90537,
+  "splits": {
+    "train": {
+      "first": "2021-01-06",
+      "last": "2022-04-25",
+      "rolls": 663
+    },
+    "validation": {
+      "first": "2022-04-26",
+      "last": "2022-08-01",
+      "rolls": 140
+    },
+    "test": {
+      "first": "2022-08-02",
+      "last": "2022-12-22",
+      "rolls": 146
+    }
+  },
+  "selected": {
+    "majority": "laplace",
+    "history": "personal",
+    "low_rank": "k=4,a=2.0",
+    "logistic": "ridge=0.2",
+    "Ising_L1": "l1=0.01",
+    "GNN_graph_PL": "degree=40",
+    "corr_graph_PL": "degree=40",
+    "random_graph_PL": "degree=40",
+    "full_ridge_PL": "full"
+  },
+  "seeds": [
+    11,
+    23,
+    37,
+    51,
+    79
+  ]
+}

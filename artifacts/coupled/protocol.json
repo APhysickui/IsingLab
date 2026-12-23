@@ -1,0 +1,33 @@
+{
+  "temperatures": [
+    0.8,
+    1.2,
+    1.5,
+    1.8,
+    2.0,
+    2.2,
+    2.4,
+    2.6,
+    2.8,
+    3.0,
+    3.25,
+    3.5,
+    3.75,
+    4.0,
+    4.5,
+    5.0,
+    6.0,
+    7.0,
+    8.0,
+    10.0
+  ],
+  "seeds": [
+    11,
+    23,
+    37,
+    51,
+    79
+  ],
+  "M": 1000,
+  "description": "Finite graphs. Susceptibility uses |m|. Times in native algorithm updates."
+}

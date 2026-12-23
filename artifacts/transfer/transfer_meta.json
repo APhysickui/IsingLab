@@ -1,0 +1,98 @@
+{
+  "machine": {
+    "os": "Darwin",
+    "arch": "arm64",
+    "python": "3.9.25",
+    "numpy": "2.0.1",
+    "utc": "2026-12-23T02:03:33Z",
+    "source": {
+      "__init__.py": "3af513834658",
+      "data.py": "9f5bf5ffdb43",
+      "gpucheck.py": "cafe62dd5855",
+      "graph.py": "04a66a41ba68",
+      "invdata.py": "bcf470a9dc50",
+      "inverse.py": "11704b41ed6d",
+      "io.py": "2c79a21ad211",
+      "models.py": "ccb86b5078c6",
+      "phase.py": "e1e2bba38d22",
+      "physics.py": "683751c5079d",
+      "proposals.py": "886f9feebf8a",
+      "reference.py": "2f7c0ae88244",
+      "train.py": "5b02cbca3d1d",
+      "transfer.py": "d1bee456ab10",
+      "votes.py": "44b6ce50a863"
+    },
+    "torch": "2.8.0",
+    "cuda": null,
+    "threads": 1,
+    "gpu": null
+  },
+  "settings": {
+    "sizes": [
+      [
+        16,
+        2
+      ],
+      [
+        24,
+        2
+      ],
+      [
+        32,
+        2
+      ],
+      [
+        64,
+        2
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        8,
+        3
+      ],
+      [
+        16,
+        3
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        8,
+        4
+      ]
+    ],
+    "drop": [
+      0,
+      0.05,
+      0.1,
+      0.2,
+      0.3
+    ],
+    "reduced": [
+      0.65,
+      0.85,
+      0.95,
+      1,
+      1.05,
+      1.2,
+      1.6
+    ],
+    "samples": 2048
+  },
+  "tags": [
+    "base"
+  ],
+  "seeds": [
+    11,
+    23,
+    37,
+    51,
+    79
+  ],
+  "time": 169.603731583
+}

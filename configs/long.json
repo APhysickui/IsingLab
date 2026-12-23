@@ -1,0 +1,4 @@
+{
+ "seeds":[11,23,37,51,79],
+ "benchmark":{"sizes":[8],"temperatures":[1.8,2.2691853142,3.2],"blocks":[4,8,16,32],"chains":8,"samples":4096,"warm":2048,"seed_offset":1000000000}
+}

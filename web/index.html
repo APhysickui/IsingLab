@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8f8f6">
+<meta name="description" content="动手调节温度，在伊辛模型中观察关联和相变，拆开一条桥，再从快照里恢复一张网络。">
+<meta property="og:title" content="Ising Lab · 伊辛实验室">
+<meta property="og:description" content="伊辛模型与图神经网络，四篇可以操作的实验手记。">
+<meta property="og:image" content="https://aphysickui.github.io/IsingLab/cover.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aphysickui.github.io/IsingLab/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f8f8f6' rx='13'/%3E%3Cg transform='rotate(-32 32 32)' fill='none' stroke='%23191917' stroke-width='2.5'%3E%3Cellipse cx='32' cy='32' rx='26' ry='18'/%3E%3Cellipse cx='32' cy='32' rx='18' ry='24'/%3E%3Cellipse cx='32' cy='32' rx='8' ry='27'/%3E%3C/g%3E%3Ccircle cx='46' cy='13' r='6' fill='%23e73918'/%3E%3C/svg%3E">
+<title>Ising Lab — 伊辛模型交互实验</title>
+<link rel="stylesheet" href="lab.css">
+</head>
+<body>
+<header class="mast">
+ <a class="brand" href="#cover" aria-label="返回封面">
+  <svg class="symbol" viewBox="0 0 54 49" fill="none" aria-hidden="true">
+   <g transform="rotate(-32 27 24.5)" stroke="currentColor" stroke-width="1.65">
+    <ellipse cx="27" cy="24.5" rx="23" ry="16.6"/>
+    <ellipse cx="27" cy="24.5" rx="17" ry="21"/>
+    <ellipse cx="27" cy="24.5" rx="8" ry="24"/>
+   </g><circle cx="40" cy="8" r="4.5" fill="var(--red)"/>
+  </svg>
+  <span>伊辛实验室</span>
+ </a>
+ <nav aria-label="实验目录">
+  <a href="#spin"><small>01</small>自旋关联</a>
+  <a href="#bridge"><small>02</small>单桥实验</a>
+  <a href="#network"><small>03</small>关系反演</a>
+  <a href="#archive"><small>04</small>研究档案</a>
+ </nav>
+ <div class="morelinks">
+  <a class="ext" href="https://github.com/APhysickui/IsingLab" target="_blank" rel="noopener">GitHub <svg viewBox="0 0 12 12"><path d="M1 11 11 1M2 1h9v9"/></svg></a>
+  <button id="guideBtn" class="round" aria-label="实验手册"><span>?</span></button>
+ </div>
+</header>
+<section class="cover" id="cover" aria-labelledby="logoTitle">
+ <canvas id="field" tabindex="0" aria-label="自旋场的艺术投影，左右拖动或按方向键旋转"></canvas>
+ <div class="imprint">
+  <h1 id="logoTitle"><svg class="signature" viewBox="-10 -40 3336 995" role="img" aria-label="Ising Lab" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path transform="translate(0,700) scale(1,-1)" d="M192 109C190 192 189 237 189 320C189 403 190 452 192 536C195 619 209 622 279 627C285 633 285 644 279 650C242 648 179 645 149 645C119 645 52 648 20 650C14 644 14 633 20 627C90 621 105 619 107 536C109 453 110 404 110 321C110 238 109 192 107 109C105 26 90 21 20 18C14 12 14 1 20 -5C59 -3 120 0 150 0C180 0 238 -2 279 -5C285 1 285 12 279 18C209 21 194 26 192 109Z"/><path transform="translate(279,700) scale(1,-1)" d="M46 126C50 79 52 40 52 0C62 2 71 3 76 3C83 3 88 3 95 1C121 -6 147 -10 182 -10C235 -10 334 17 334 111C334 176 287 208 222 233C165 255 123 274 123 326C123 365 155 397 194 397C229 397 280 384 292 303C298 298 307 298 313 304C316 338 317 369 318 400C288 405 244 419 194 419C118 419 59 378 59 312C59 242 96 214 164 185C242 151 264 130 264 89C264 42 215 12 180 12C143 12 117 28 107 38C84 60 71 103 65 127C59 133 52 132 46 126Z"/><path transform="translate(629,700) scale(1,-1)" d="M176 109C175 139 174 190 174 220C174 250 175 281 176 311C179 361 182 415 182 415C182 419 177 422 169 422C141 411 105 402 36 393C34 387 36 381 38 375C93 370 100 365 103 307C105 277 105 251 105 221C105 191 104 139 103 109C101 26 92 23 31 18C25 12 25 1 31 -5C57 -3 110 0 140 0C171 0 218 -3 248 -5C254 1 254 12 248 18C187 22 179 25 176 109Z"/><path fill="var(--red)" transform="translate(629,700) scale(1,-1)" d="M80 599C80 573 104 547 128 547C156 547 180 574 180 595C180 619 159 647 132 647C108 647 80 623 80 599Z"/><path transform="translate(872,700) scale(1,-1)" d="M175 341C175 341 175 340 174 340C171 336 166 329 166 341C166 370 171 414 171 414C171 419 167 421 159 421C132 411 99 403 33 394C31 388 33 384 35 378C35 378 35 377 35 377C86 372 95 368 97 312C99 261 98 153 97 104C95 26 87 23 30 18C24 12 24 1 30 -5C69 -4 92 0 133 0C170 0 184 -4 224 -5C230 1 230 12 224 18C175 23 169 26 167 104C166 151 165 236 167 283C168 303 175 314 183 323C219 358 272 379 309 379C328 379 349 367 360 345C370 326 369 300 370 271C372 221 372 154 370 104C367 26 361 23 311 18C306 12 306 1 311 -5C351 -4 369 0 407 0C446 0 464 -4 505 -5C510 1 510 12 505 18C452 23 444 26 441 104C439 154 439 208 441 258C442 273 442 288 442 301C442 335 439 365 423 386C407 407 375 419 342 419C295 419 233 406 175 341Z"/><path transform="translate(1373,700) scale(1,-1)" d="M423 369C441 369 459 386 459 405C459 425 441 440 415 440C390 440 344 424 319 392C308 400 276 419 220 419C135 419 60 362 60 274C60 223 80 193 107 167C80 144 55 112 55 71C55 31 80 7 109 -3C58 -34 29 -87 29 -128C29 -211 109 -246 182 -246C311 -246 450 -175 450 -72C450 -41 436 -14 408 9C371 40 304 41 269 41C252 41 228 39 205 36C191 35 181 34 176 34C148 34 112 59 112 94C112 113 122 134 133 150C156 137 182 127 219 127C303 127 379 183 379 276C379 321 367 346 339 375C346 385 366 398 378 398C385 398 391 395 397 386C401 378 413 369 423 369ZM126 -10C136 -13 152 -14 164 -14C194 -14 221 -11 234 -11C282 -11 314 -13 342 -28C379 -49 391 -72 391 -97C391 -166 297 -221 211 -221C147 -221 93 -174 93 -109C93 -77 98 -43 126 -10ZM307 266C307 177 259 150 224 150C144 150 132 227 132 288C132 355 160 396 212 396C272 396 307 345 307 266Z"/><path transform="translate(1875,700) scale(1,-1)" d="M117 76C112 48 96 34 55 30L24 27C20 23 18 7 22 -2C67 -1 103 0 142 0H345C371 0 459 -2 459 -2C474 54 496 111 517 163C511 169 499 172 489 170C461 109 415 39 342 39H232C208 39 195 53 195 76C195 80 195 84 196 89L290 569C296 597 311 611 352 615L383 618C387 622 389 638 385 647C340 646 304 645 265 645C227 645 182 646 138 647C135 643 132 623 135 618L169 615C208 612 219 599 213 569Z"/><path transform="translate(2370,700) scale(1,-1)" d="M410 433C383 436 370 439 330 439C223 439 78 282 78 125C78 69 91 -10 175 -10C228 -10 284 45 344 134L346 132L333 90C326 67 323 47 323 35C323 16 330 -10 364 -10C426 -10 466 30 492 87C487 96 482 103 469 103C442 66 423 50 413 50C410 50 401 52 401 64C401 73 407 101 411 120L480 431C473 431 467 431 460 431C442 430 425 429 410 433ZM360 219C311 129 234 45 202 45C168 45 158 85 158 141C158 247 241 408 333 408C354 408 376 401 395 389C395 389 385 283 360 219Z"/><path transform="translate(2832,700) scale(1,-1)" d="M285 583C300 648 310 688 310 688C310 695 307 698 298 698C271 688 199 675 158 672L155 648C155 645 156 643 160 643L191 641C204 641 212 635 212 613C212 602 210 585 205 563L102 106C88 44 114 -10 204 -10C235 -10 274 3 309 27C400 90 492 218 492 320C492 388 478 439 387 439C318 439 267 376 232 335L230 336ZM410 301C410 156 285 25 209 25C173 25 167 64 183 132L217 276C264 331 309 392 357 392C387 392 410 369 410 301Z"/></svg></h1>
+  <p>伊辛模型与图神经网络</p>
+ </div>
+ <a class="enter" href="#spin">
+   <span class="orbit"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M15 2v25M6 18l9 9 9-9"/></svg></span>进入实验
+ </a>
+ <div class="film">
+   <div class="meter">
+     <label for="coverT">温度</label>
+     <div id="filmScale">
+       <svg viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 9v22"/><path d="M5 17v6"/><path d="M10 17v6"/><path d="M15 17v6"/><path d="M20 17v6"/><path d="M25 14v12"/><path d="M30 17v6"/><path d="M35 17v6"/><path d="M40 17v6"/><path d="M45 17v6"/><path d="M50 9v22"/><path d="M55 17v6"/><path d="M60 17v6"/><path d="M65 17v6"/><path d="M70 17v6"/><path d="M75 14v12"/><path d="M80 17v6"/><path d="M85 17v6"/><path d="M90 17v6"/><path d="M95 17v6"/><path d="M100 9v22"/><path d="M105 17v6"/><path d="M110 17v6"/><path d="M115 17v6"/><path d="M120 17v6"/><path d="M125 14v12"/><path d="M130 17v6"/><path d="M135 17v6"/><path d="M140 17v6"/><path d="M145 17v6"/><path d="M150 9v22"/><path d="M155 17v6"/><path d="M160 17v6"/><path d="M165 17v6"/><path d="M170 17v6"/><path d="M175 14v12"/><path d="M180 17v6"/><path d="M185 17v6"/><path d="M190 17v6"/><path d="M195 17v6"/><path d="M200 9v22"/><path d="M205 17v6"/><path d="M210 17v6"/><path d="M215 17v6"/><path d="M220 17v6"/><path d="M225 14v12"/><path d="M230 17v6"/><path d="M235 17v6"/><path d="M240 17v6"/><path d="M245 17v6"/><path d="M250 9v22"/><path d="M255 17v6"/><path d="M260 17v6"/><path d="M265 17v6"/><path d="M270 17v6"/><path d="M275 14v12"/><path d="M280 17v6"/><path d="M285 17v6"/><path d="M290 17v6"/><path d="M295 17v6"/><path d="M300 9v22"/></svg>
+       <i></i>
+       <input type="range" min="1.00" max="4.00" step=".01" value="2.27" id="coverT" aria-label="调节封面温度">
+     </div>
+     <output for="coverT"><i>T</i><span id="coverValue">2.27</span></output>
+   </div>
+   <button id="fieldPause" class="fieldPause" type="button"><i></i></button>
+ </div>
+</section>
+<main>
+ <section id="spin" class="page instrument" aria-labelledby="spinTitle">
+   <div class="intro">
+     <div class="title"><i>01</i><h2 id="spinTitle">自旋关联</h2></div>
+     <p>点一个格点，把它固定为正。<br>左边是采样，右边是模型给出的关联。</p>
+     <div class="actions">
+       <button id="reset" class="quiet"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg>重置</button>
+       <button id="export" class="quiet" title="导出所有格点和连边"><svg viewBox="0 0 24 24"><path d="M12 2v14m-5-5 5 5 5-5M3 15v6h18v-6"/></svg>导出 CSV</button>
+       <button id="pause" class="action"><span class="pauseIcon" aria-hidden="true"></span><span id="pauseText">暂停演化</span></button>
+     </div>
+   </div>
+   <div class="work">
+    <div class="deck">
+     <div class="panes">
+      <article class="pane">
+       <div class="panehead">
+        <h3>蒙特卡洛</h3>
+        <div class="switch" id="displayMode" role="group" aria-label="采样显示"><button data-mode="spins" aria-pressed="true">快照</button><button data-mode="mean" aria-pressed="false">平均响应</button></div>
+       </div>
+       <canvas id="left" tabindex="0" aria-label="采样图。方向键选择格点，回车固定自旋"></canvas>
+       <div class="legend" id="leftLegend"><span><i class="slash hot"></i>+1</span><span><i class="slash cool"></i>−1</span><span><i class="pinMark"></i> 固定点</span></div>
+      </article>
+      <article class="pane">
+       <div class="panehead"><h3>关联预测</h3><span id="modelTag">标度 GNN</span></div>
+       <canvas id="right" tabindex="0" aria-label="预测图。方向键移动，回车改变固定点"></canvas>
+       <div class="legend"><span>0</span><i class="scaleBar"></i><span>1</span><span><i class="pinMark"></i> 固定点</span></div>
+      </article>
+     </div>
+     <div class="deckfoot"><span id="runState">实时采样</span><span id="sampleCount"></span>
+      <button id="more" class="under" title="保留当前图，再做 512 次测量">+ 512 次</button>
+      <span id="inspect">指向格点，比较两种响应</span>
+     </div>
+    </div>
+    <aside class="settings" aria-label="自旋实验参数">
+      <div class="group">
+       <div class="sliderhead"><label for="temp">温度 <i>T / J</i></label><output for="temp" id="tempText">2.27</output></div>
+       <input type="range" id="temp" min=".65" max="4.6" value="2.27" step=".01">
+       <div class="marks"><button id="cold">低温</button><button id="critical">临界参照 2.269</button><button id="warm">高温</button></div>
+      </div>
+      <div class="group">
+       <div class="sliderhead"><label for="drop">断键概率 <i>p</i></label><output id="dropText" for="drop">5%</output></div>
+       <input type="range" min="0" max="45" value="5" step="1" id="drop">
+       <div class="marks"><span id="missing"></span><button id="shuffle">重新抽取 ↻</button></div>
+      </div>
+      <div class="variables">
+       <div class="rowlabel"><span>维度</span><div class="switch" id="dimensions" role="group" aria-label="晶格维度"><button data-dim="2" aria-pressed="true">2D</button><button data-dim="3" aria-pressed="false">3D</button><button data-dim="4" aria-pressed="false">4D</button></div></div>
+       <div class="rowlabel"><label for="size">晶格大小</label><select id="size"></select></div>
+       <div class="rowlabel" id="slices" hidden><label for="slice">切片</label><div><button class="under" id="pinSlice">回到固定点</button> <select id="slice"></select></div></div>
+       <div class="rowlabel"><label for="solver">预测方法</label><select id="solver"><option value="scale">标度 GNN</option><option value="neural">神经 BP · 12 层</option><option value="bp">传统 BP · 64 步</option></select></div>
+       <div class="rowlabel tool"><span>操作</span><div class="switch" id="toolSwitch" role="group" aria-label="点选操作"><button data-tool="pin" aria-pressed="true">固定自旋</button><button data-tool="cut" aria-pressed="false">剪断 / 接回</button></div></div>
+      </div>
+      <p class="note" id="hint"></p>
+    </aside>
+   </div>
+   <dl class="numbers">
+    <div><dt>固定点坐标</dt><dd id="coord"></dd></div>
+    <div><dt>瞬时磁化强度 <i>|m|</i></dt><dd><span id="mag"></span><canvas id="spark" aria-label="磁化强度历史"></canvas></dd></div>
+    <div><dt>平均绝对误差</dt><dd id="mae"></dd></div>
+    <div><dt>推断耗时</dt><dd id="latency"></dd></div>
+   </dl>
+   <details class="marginal"><summary>怎样读这两张图？</summary><p id="question"></p><p>固定点用双圈标出，颜色在格点间平滑过渡。误差使用各格点的实际数值，排除固定点，包含采样噪声。调高维度后，图中仅显示选定的二维切面，计算仍覆盖全部格点。<span id="latticeCount"></span></p></details>
+ </section>
+ <section id="bridge" class="page instrument" aria-labelledby="bridgeTitle">
+   <div class="intro">
+    <div class="title"><i>02</i><h2 id="bridgeTitle">单桥实验</h2></div>
+    <p>两片晶格之间，只留一条边。<br>选好起点和终点，再把耦合调成负值。</p>
+    <button id="toggleBridge" class="action">断开桥</button>
+   </div>
+   <div class="work">
+    <div class="deck bridgeDeck">
+     <div class="panehead"><h3><i>A</i>　起点</h3><h3><i>B</i>　终点</h3></div>
+     <canvas id="bridgeCanvas" aria-label="点选左右两侧，改变起点和终点。键盘左右键移动起点，上下键移动终点" tabindex="0"></canvas>
+     <div class="legend"><span>−1 反向</span><i class="diverging"></i><span>+1 同向</span></div>
+     <div class="deckfoot"><span id="bridgeMethod"></span><span id="bridgeText"></span></div>
+    </div>
+    <aside class="settings" aria-label="单桥实验参数">
+     <div class="group">
+      <div class="sliderhead"><label for="bridgeJ">桥上耦合 <i>J</i><sub>b</sub></label><output id="bridgeJText" for="bridgeJ"></output></div>
+      <input id="bridgeJ" type="range" min="-2" max="2" step=".05" value="1">
+      <div class="marks"><button id="negative">反铁磁</button><button id="zero">切断</button><button id="positive">铁磁</button></div>
+     </div>
+     <div class="group">
+      <div class="sliderhead"><label for="bridgeT">温度 <i>T</i></label><output id="bridgeTText" for="bridgeT"></output></div>
+      <input id="bridgeT" type="range" min=".65" max="4.6" step=".01" value="2">
+     </div>
+     <div class="rowlabel"><label for="bridgeL">每侧大小</label><select id="bridgeL"><option value="4">4 × 4 · 精确</option><option value="8">8 × 8 · GNN</option><option value="16">16 × 16 · GNN</option></select></div>
+     <div class="derivation"><div>C<sub>ij</sub> = C<sub>ia</sub> tanh (J<sub>b</sub>/T) C<sub>bj</sub></div>
+      <p class="note">在零外场下，单桥两侧的关联可以精确分解。4 × 4 用枚举求解，更大的晶格用标度 GNN 估计区内关联。</p></div>
+    </aside>
+   </div>
+   <dl class="numbers formulaRow">
+    <div><dt>起点到桥头 <i>C<sub>ia</sub></i></dt><dd id="legA"></dd></div>
+    <div><dt>过桥因子 <i>tanh (J<sub>b</sub>/T)</i></dt><dd id="legLink"></dd></div>
+    <div><dt>桥尾到终点 <i>C<sub>bj</sub></i></dt><dd id="legB"></dd></div>
+    <div><dt>跨区关联 <i>C<sub>ij</sub></i></dt><dd id="legTotal"></dd></div>
+   </dl>
+   <details class="marginal"><summary>切断桥，会留下什么？</summary><p>右侧对起点的响应消失，左侧的关联保持不变。换成负耦合，另一侧会反向响应。若两侧之间另有第二条路径，就不能再直接使用这个乘积公式。</p></details>
+ </section>
+ <section id="network" class="page instrument" aria-labelledby="netTitle">
+   <div class="intro">
+     <div class="title"><i>03</i><h2 id="netTitle">关系反演</h2></div>
+     <p>只看 34 个人的选择，试着找出谁和谁相连。<br>网络取自空手道俱乐部，选择来自伊辛模型模拟。</p>
+     <button id="reveal" class="action">揭晓真实关系</button>
+   </div>
+   <div class="work">
+    <div class="deck networkDeck">
+      <div class="panehead"><h3 id="networkTitle">推断的关系</h3><span id="graphLegend" class="legend"></span></div>
+      <canvas id="graph" tabindex="0" aria-label="关系网络。点击节点或按方向键聚焦一名成员，按 Esc 取消"></canvas>
+      <div class="deckfoot"><span id="graphInfo"></span><span id="nodeInfo">点选成员，查看其邻居</span></div>
+    </div>
+    <aside class="settings" aria-label="网络反演参数">
+     <div class="group">
+      <div class="sliderhead"><label for="netTemp">采样温度 <i>T / J</i></label><output id="netTempText" for="netTemp">4.0</output></div>
+      <input type="range" id="netTemp" min="0" max="7" step="1" value="5">
+      <div class="marks"><span>0.8</span><span>10.0</span></div>
+     </div>
+     <div class="variables">
+      <div class="rowlabel"><label for="netM">观测快照</label><select id="netM"><option>50</option><option>200</option><option selected>1000</option><option>5000</option></select></div>
+      <div class="rowlabel"><label for="netAlgo">选边方法</label><select id="netAlgo"><option value="prefix">留出法</option><option value="fixed">固定阈值 0.5</option></select></div>
+     </div>
+     <p id="methodNote" class="note"></p>
+     <div class="smallPlot"><h3>重建质量 <i>F1</i></h3><canvas id="curve" aria-label="各温度的重建质量，点选温度"></canvas></div>
+    </aside>
+   </div>
+   <dl class="numbers" id="netNumbers">
+    <div><dt>推断边数</dt><dd id="nEdges"></dd></div>
+    <div><dt>正确 / 误连 / 漏连</dt><dd id="quality"></dd></div>
+    <div><dt>重建质量 <i>F1</i></dt><dd id="fScore"></dd></div>
+    <div><dt>异温响应误差</dt><dd id="responseError"></dd></div>
+   </dl>
+   <details class="marginal"><summary>为什么越一致，越难判断真实关系？</summary><p>低温下大家的选择高度一致，直接关系和间接关系难以区分。高温下选择又趋于随机。改变温度，观察哪个区间最容易恢复原图。</p><p>本页回放种子 11 的实测结果。模型只看到模拟选择。揭晓之后才按真实网络排列位置，并在温度 3.5 上比较重建前后的所有点对关联。</p></details>
+ </section>
+ <section id="archive" class="page" aria-labelledby="archiveTitle">
+  <div class="intro">
+    <div class="title"><i>04</i><h2 id="archiveTitle">研究档案</h2></div>
+    <p>四组实验，各运行五个随机种子。<br>所有曲线和数值来自随项目公开的记录。</p>
+    <a href="https://github.com/APhysickui/IsingLab/blob/main/output/pdf/IsingLab.pdf" target="_blank" rel="noopener" class="action">研究报告 ↗</a>
+  </div>
+  <div class="archiveGrid">
+   <article class="figure"><div class="column"><h3>二维相变</h3><p>周期方格，所有边都保留。虚线标出无限系统的临界温度 2.269。有限尺寸的涨落峰会偏移。</p>
+    <select id="observable" aria-label="选择物理量"><option value="1">绝对磁化强度</option><option value="2">单位自旋比热</option><option value="3">磁化涨落 χ|m|</option><option value="4">Binder 累积量</option></select></div>
+    <canvas id="phase" aria-label="二维伊辛模型相变曲线"></canvas>
+   </article>
+   <article class="figure"><div class="column"><h3>预测的误差</h3><p>让模型处理 375 个没见过的二维组合。改变边长、断键率、温度和种子，比较平均绝对误差。</p><span>MAE　越低越好</span></div><div id="controlsChart"></div></article>
+   <article class="figure"><div class="column"><h3>维度迁移</h3><p>比较同一结构的循环 GNN。扩展轮数由固定点的最远可达距离决定，三维微调额外使用 96 张训练图。</p>
+    <select id="dimStudy" aria-label="测试维度"><option value="2">二维</option><option value="3" selected>三维</option><option value="4">四维</option></select></div><div id="dimChart"></div>
+   </article>
+   <article class="figure"><div class="column"><h3>投票补全</h3><p>第 117 届美国参议院，99 人面板。根据同一议案中可见的票，预测被遮住的约 20%。矩阵为训练期拟合的统计关联，无法确定因果方向。</p>
+     <a href="https://voteview.com/articles/data_help_votes" class="under" target="_blank" rel="noopener">Voteview ↗</a></div>
+     <div class="voting"><canvas id="votesHeat" aria-label="有效耦合矩阵"></canvas><table id="voteTable"></table></div>
+   </article>
+  </div>
+ </section>
+</main>
+<footer>
+ <a href="#cover" class="signatureText">Ising<i>Lab</i> ↑</a>
+ <a href="https://github.com/APhysickui/IsingLab/tree/main/notebooks" target="_blank" rel="noopener">教学笔记 ↗</a>
+ <a href="https://github.com/APhysickui/IsingLab" target="_blank" rel="noopener">GitHub ↗</a>
+</footer>
+<dialog id="guide" aria-labelledby="guideTitle">
+ <div class="guideNav"><h2 id="guideTitle">实验手册</h2><button id="closeGuide" class="round" aria-label="关闭手册">×</button></div>
+ <p>封面把一张独立的 72 × 72 晶格投影成起伏的墨点。局部磁化决定颜色和部分高度，曲面的折叠是视觉处理。试着横向拖动，或拉动下方的温标。</p>
+ <h3>01　自旋关联</h3>
+ <p>每个格点只有正负两种取向。相邻格点倾向于一致，温度越高，选择越随机。快照中，朱红斜线表示 +1，黑色斜线表示 −1。用方向键移动光标，回车固定。剪断模式下回车切换右侧连边。</p>
+ <p class="formula">H = − Σ<sub>⟨ij⟩</sub> J sᵢsⱼ<br>E[sⱼ | sᵢ = +1] = ⟨sᵢsⱼ⟩</p>
+ <p>这里取 J = k<sub>B</sub> = 1。快照按固定点的取向整体翻转。平均响应用随机簇的连通频率估计，右图执行本地训练权重或传统信念传播。点「+ 512 次」继续测量。CSV 保存完整的图、自旋、预测和采样计数，可用 Python 复核。</p>
+ <h3>02　单桥实验</h3><p>桥是两个区域之间唯一的路径，零外场下可以用一个双曲正切因子拼接两侧的关联。起点和终点都放在桥头时，两个局部因子都等于 1。</p>
+ <h3>03　关系反演</h3><p>固定阈值法保留概率不低于 0.5 的边。留出法假定温度和单位耦合已知，根据额外快照的条件概率选择边数。揭晓后，红色虚线表示漏连。</p>
+ <h3>04　研究档案</h3><p>页面展示正式运行的数据。封面和交互演示用的是短链。阅读完整的误差分析和适用边界，请在研究档案中打开报告。</p>
+</dialog>
+<script src="results.js"></script>
+<script src="engine.js"></script>
+<script src="field.js"></script>
+<script src="cover.js"></script>
+<script src="bridge.js"></script>
+<script src="lab.js"></script>
+</body></html>

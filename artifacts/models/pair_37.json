@@ -1,0 +1,55 @@
+{
+  "machine": {
+    "os": "Darwin",
+    "arch": "arm64",
+    "python": "3.9.25",
+    "numpy": "2.0.1",
+    "utc": "2026-12-23T01:56:09Z",
+    "source": {
+      "__init__.py": "3af513834658",
+      "data.py": "9f5bf5ffdb43",
+      "gpucheck.py": "cafe62dd5855",
+      "graph.py": "04a66a41ba68",
+      "invdata.py": "bcf470a9dc50",
+      "inverse.py": "11704b41ed6d",
+      "io.py": "2c79a21ad211",
+      "models.py": "ccb86b5078c6",
+      "phase.py": "e1e2bba38d22",
+      "physics.py": "683751c5079d",
+      "reference.py": "2f7c0ae88244",
+      "train.py": "5b02cbca3d1d"
+    },
+    "torch": "2.8.0",
+    "cuda": null,
+    "threads": 2,
+    "gpu": null
+  },
+  "cfg": {
+    "train": 1200,
+    "validate": 150,
+    "iterations": 800,
+    "batch": 16,
+    "n": 36,
+    "sizes": [
+      50,
+      200,
+      1000,
+      5000
+    ],
+    "temperatures": [
+      0.8,
+      1.4,
+      2.0,
+      2.4,
+      3.0,
+      4.0,
+      6.0,
+      10.0
+    ]
+  },
+  "seconds": 13.211048541,
+  "digests": {
+    "train": "a283df3a8c8e39db32bc0ade5954b0898bf655499e6972e0399601a17a050890",
+    "val": "8c27d20a15f5eaa30ec5bc16ca4fd8f70781aa79b57c8843ae3949cfb25b040b"
+  }
+}

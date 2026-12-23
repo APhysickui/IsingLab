@@ -1,0 +1,307 @@
+\documentclass[UTF8,a4paper,zihao=-4,fontset=fandol]{ctexart}
+\usepackage[margin=22mm,top=24mm,bottom=23mm,headheight=15pt,headsep=9mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array,graphicx,xcolor,fancyhdr,tabularx,microtype}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal]{hyperref}
+\hypersetup{pdftitle={IsingLab | 从局部相互作用到集体行为},pdfauthor={IsingLab}}
+\setmainfont{texgyrepagella}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setmonofont{lmmono10-regular.otf}[Scale=0.93]
+\definecolor{ink}{HTML}{152E33}
+\definecolor{darkteal}{HTML}{10635F}
+\definecolor{rust}{HTML}{B34029}
+\definecolor{faint}{HTML}{ECF3F0}
+\definecolor{muted}{HTML}{526568}
+\definecolor{rule}{HTML}{B8CAC6}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.42em}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\renewcommand{\arraystretch}{1.22}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{darkteal}IsingLab\hspace{1em}\color{muted}\mdseries 图、统计物理与机器学习}
+\fancyhead[R]{\sffamily\small\color{muted}实验研究报告\quad 2026.12}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}ISINGLAB \quad / \quad RESEARCH NOTES \quad 01}
+\fancyfoot[R]{\sffamily\small\color{darkteal}\thepage\quad/\quad 12}
+\renewcommand{\headrule}{\color{rule}\hrule width\headwidth height .45pt}
+\renewcommand{\footrulewidth}{0pt}
+\newcommand{\head}[3]{\ifnum\value{page}>0\relax\fi\phantomsection\pdfbookmark[1]{#3}{sec#1}\noindent{\sffamily\small\bfseries\color{rust}#1\quad\color{darkteal}#2}\par\vspace{2pt}{\sffamily\bfseries\fontsize{20}{26}\selectfont #3}\par\vspace{2pt}}
+\newcommand{\subhd}[1]{\par\vspace{3pt}\noindent{\sffamily\bfseries\color{darkteal}\large #1}\par\nobreak}
+\newcommand{\key}[1]{\leavevmode{\sffamily\bfseries\color{darkteal}#1}}
+\newcommand{\result}[1]{\par\vspace{4pt}\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{faint}{\parbox{\dimexpr\linewidth-18pt\relax}{\small\color{ink}#1}}\endgroup\par}
+\newcommand{\pic}[3]{\par\vspace{3pt}{\centering\includegraphics[width=.99\linewidth]{figures/#1.pdf}\par}\vspace{-4pt}{\footnotesize\color{muted}\textbf{图 #2}\quad #3\par}}
+\newcommand{\source}[1]{\vfill\noindent{\sffamily\footnotesize\color{muted}数据\enspace \texttt{\detokenize{#1}}}\par}
+\newcommand{\reference}[3]{\par\noindent\hangindent=2.5em\hangafter=1\makebox[2.5em][l]{\textcolor{darkteal}{[#1]}}\href{#2}{#3}\par}
+\newcommand{\CI}{95\% 区间}
+\newcommand{\tc}{T_{\mathrm c}}
+\newcommand{\mae}{\mathrm{MAE}}
+\raggedbottom
+\begin{document}\color{ink}
+\phantomsection\pdfbookmark[1]{摘要与研究问题}{abstract}
+{\sffamily\small\bfseries\color{rust}01\quad\color{darkteal}SUMMARY \quad / \quad 研究概览}\par
+\vspace{8pt}
+{\sffamily\bfseries\fontsize{26}{33}\selectfont 从局部相互作用到集体行为\par}
+{\sffamily\fontsize{15}{21}\selectfont\color{darkteal}图神经网络能算准 Ising 关联、加速采样、找回隐藏的边吗？\par}
+\vspace{6pt}
+给定一张图和温度，固定一个自旋，能否预测其余自旋的平均取向？转过来，只看到若干组自旋快照，能否找回原来的边？还有第三个问题，学到条件概率之后，能否更快地产生服从目标分布的新样本？
+
+\pic{02_maps}{1}{断键概率 0.10，边长 32，温度为无缺陷临界值的 0.85 倍，种子 11。星号标出固定点，图像按周期平移至中央。前三幅共用 0 到 1 的色标。最后一幅单独显示标度模型的绝对误差。}
+
+\subhd{主要结果}
+\key{预测。} 12 层消息传递模型很难触及远端。加入全图距离和二维标度关系后，375 个新组合的平均绝对误差从 0.1195 降至 0.0234。只看大于训练尺寸的 225 个组合，误差为 0.0212。图 1 同时显示了它容易出现的系统性高估。
+
+\key{计算。} 大图单点查询的中位延迟为 1.99 毫秒，128 次随机簇测量为 6.98 毫秒，两者平均误差接近。生成平衡样本时，临界区的 Wolff 算法仍然快得多。两项任务需要分开计时。
+
+\key{反演。} 平均精确率（AP）衡量真实边能否排在候选边前面。50 张快照时，图模型比稀疏伪似然高 0.069。5,000 张时后者高 0.012。真实投票补全中，图模型与逻辑回归的损失差区间包含零。
+
+\result{\key{如何阅读}\quad 第 2--5 页讨论物理和预测，第 6 页检验采样效率，第 7--9 页讨论结构恢复，第 10 页推导单桥恒等式，第 11 页给出真实应用。最后一页列出实验口径和资料。}
+\source{artifacts/transfer/maps/d2_L32_p10_s11.npz}
+
+\newpage
+\head{02}{EQUILIBRIUM}{把“影响多远”变成可检验的量}
+在有限无向图 \(G=(V,E)\) 上令 \(s_i\in\{-1,+1\}\)，每条边计一次，取 \(k_B=1\)。
+\[
+ H(\mathbf s)=-\sum_{(i,j)\in E}J_{ij}s_i s_j-\sum_i h_i s_i,\qquad
+ \pi_T(\mathbf s)=Z_T^{-1}e^{-H(\mathbf s)/T}.
+\]
+默认 \(J_{ij}=1,h_i=0\)。全局翻转不改变能量，因此 \(\Pr(s_i=1)=1/2\)。将 \(s_i=\pm1\) 两项展开即得
+\[
+ C_{ij}=\langle s_i s_j\rangle_T=\mathbb E_T[s_j\mid s_i=+1].
+\]
+这是平衡态条件均值。时间顺序和因果方向都没有进入定义。非零外场时，通常不能继续使用后一等式。
+
+\subhd{一个可以手算的反例}
+四点方环上，令 \(t=\tanh(J/T)=1/2\)。分子包含两条长度为 2 的路径，分母多出一条闭环，对角关联为 \(2t^2/(1+t^4)=8/17\)。剪断一条边后，最短距离依然是 2，关联却变成 \(t^2=1/4\)。两张图的最短路径长度相同，路径的数量和闭环结构改变了答案。
+
+\pic{01_phase}{2}{最近邻方格、周期边界。每个点有五条独立 Wolff 链 [3]，每条保留 8,192 个构型。高温时按温度和尺寸预先增加采样间隔。阴影是种子均值的 95\% 区间。}
+
+\subhd{检验数值求解器}
+用精确枚举核对不超过 16 个自旋的系统。二维无限方格的临界参照为 \(\tc=2/\ln(1+\sqrt2)\simeq 2.269185\)。取 \(m=N^{-1}\sum_i s_i\)，绘制 \(\langle|m|\rangle\)、\(C_V=\operatorname{Var}(H)/(NT^2)\) 和 Binder 累积量 \(U_4=1-\langle m^4\rangle/(3\langle m^2\rangle^2)\)。
+
+在 \(\tc\) 处，\(L=8,16,32\) 的 \(U_4\) 分别为 0.6122、0.6111、0.6091。独立的 Colab T4 棋盘更新在 \(4\times4\) 上检验了 5 个种子和 3 个温度，单位自旋能量与绝对磁化强度相对枚举的最大绝对偏差为 0.00619。
+\source{artifacts/phase.csv, artifacts/colab_check.json}
+
+\newpage
+\head{03}{MESSAGE PASSING}{局部消息怎样得到远端信息}
+\subhd{从信念传播出发}
+把每条边拆成两个方向，记 \(K_{ij}=J_{ij}/T\)。树上的信念传播（BP）先排除目标节点沿反向边发来的消息，再向它返回更新后的腔场。
+\[
+ u_{i\to j}^{(k+1)}=\operatorname{atanh}\!\left[\tanh K_{ij}
+ \tanh\!\left(\sum_{\ell\in\partial i\setminus j}u_{\ell\to i}^{(k)}\right)\right].
+\]
+已观测的自旋直接发送 \(K_{ij}s_i\)。有环图上这一近似可能把同一份证据重复计入。神经 BP 学习修正耦合与读出强度，保留反向边排除和整体翻转对称性 [4,5]。
+
+普通 GNN 和循环 GNN 使用 24 维隐藏向量、12 轮更新，分别采用独立和共享参数。消息乘以 \(\tanh K_{ij}\)，按目标节点求和。隐藏通道关于自旋为奇函数，门控只使用偶特征。仅有一个固定点时，超过传播轮数的节点保持零输出。在低温、无断键的 \(64^2\) 晶格，\(T=0.65\tc\) 时远端平均关联约为 0.975，这种限制直接转化为预测误差。
+
+\subhd{第二版如何引入物理先验}
+在干净二维方格上，低温远距离关联趋向自发磁化的平方 [1]，临界关联带有 \(r^{-1/4}\) 的幂律 [2]。设 \(r\) 是图距离，\(p\) 是相对完整方格实际缺失的边比例，\(c_v^2\) 是非零耦合的相对方差。用训练数据学习三个非负系数。
+\[
+ K_*=\overline K \exp[-p(a+bp)-c\,c_v^2],\qquad
+ q=4\log\sinh(2K_*),\qquad v=\begin{cases}1-e^{-q}&q\ge0\\q&q<0.\end{cases}
+\]
+对连通且非固定的节点，先构造平滑的尺度函数，再做局部修正。
+\[
+ \widehat C_{ij}=\operatorname{clip}_{[0,1]}\left\{
+ A_{ij}\left[\frac{b_{ij}}r\,\operatorname{softplus}
+ \left(\frac{r v}{b_{ij}}\right)\right]^{1/4}\right\}.
+\]
+三个共享消息传递步骤聚合度数和耦合强度。读出层结合两个端点、\(r/L\)、\(1/r\) 和温度特征，生成正尺度 \(b_{ij}\) 及修正 \(A_{ij}\)。断开的节点直接输出零。程序对 \(r=0\) 返回 1。
+
+\result{\key{适用边界}\quad 这是为二维、零场、铁磁方格构造的学习近似。标度先验取自均匀模型。有效耦合与稀释修正是可检验的建模假设。启用全图距离还增加了预处理成本。}
+\source{isinglab/models.py, isinglab/scaling.py, configs/research.json}
+
+\newpage
+\head{04}{ABLATION}{主要收益来自哪一部分}
+训练集有 2,048 张二维图，边长为 4、6、8、12，验证集有 384 张独立生成的图。第一轮将测试边长扩展到 16、24、32、64。观察到固定深度的局限后，才设计了标度模型。为此另设一批未用于训练的组合，固定断键概率 0.03、0.13、0.23，取 \(T/\tc=0.72,0.90,0.98,1.02,1.12\)。
+
+\pic{03_transfer}{3}{左图的竖线分开训练尺寸和更大尺寸。右图的点表示 225 次大图查询的平均误差和中位耗时，数字是每次查询的随机簇测量次数。}
+
+{\small\centering\begin{tabularx}{\linewidth}{@{}Xrr@{}}
+\toprule
+方法 & 全部 375 个组合的 MAE & 95\% 区间\\ \midrule
+独立权重 GNN，12 层 & 0.11946 & [0.11414, 0.12478]\\
+固定初始标度公式 & 0.07400 & [0.06595, 0.08205]\\
+距离与局部 GNN，无标度公式 & 0.05930 & [0.05329, 0.06532]\\
+标度与全图统计，无局部嵌入 & 0.03014 & [0.02235, 0.03793]\\
+标度与端点度数，无邻居聚合 & 0.02606 & [0.02450, 0.02762]\\
+\key{标度与三轮消息传递} & \textbf{0.02344} & [0.02240, 0.02449]\\ \bottomrule
+\end{tabularx}\par}
+
+相较端点度数版本，完整模型的配对 MAE 差为 \(-0.00261\)，区间为 \([-0.00330,-0.00193]\)。相较仅有全图统计的版本，区间为 \([-0.01374,0.00036]\)。对照改变了可用信息和函数形式，不能把全部提升归于图网络。
+
+\key{什么时候值得用？} 对 \(L=20,40,56\) 的新图，已加载模型的单次查询包含最短路计算。中位延迟 1.99 毫秒，平均 MAE 0.02120。128 次簇测量为 6.98 毫秒和 0.02163。误差差值区间跨零，尚未证明等效。增至 512 次时，簇测量的 MAE 已降至 0.01102。对精度要求高的任务，应保留数值采样。
+
+若从头生成训练数据并训练一个标度模型，按本次平均节省 9.02 毫秒估算，约需 1,332 次同分布查询收回约 12 秒的准备成本。此估算不含探索性调参。
+\source{artifacts/confirm, artifacts/latency_repeat/latency.csv, artifacts/statistics}
+
+\newpage
+\head{05}{DIMENSION TRANSFER}{把二维学到的模型放到三维和四维}
+\subhd{先在物理上对齐温区}
+三维使用 \(L=4,8,12,16\)，四维使用 \(L=4,6,8,10\)，均为周期超立方格。每个维度选 16 个温度、每个点跑 5 条链，合计 640 条。最大系统有 10,000 个自旋。每条链保留 8,192 次测量。图中 4.512 和 6.68 是扫描参照，离散曲线只用于定位有限尺寸交叉区。
+
+\pic{04_dimension}{4}{左、中图为干净晶格的 Binder 曲线。右图用含断键的数据比较同一循环 GNN 的不同部署方式，误差棒表示五个种子均值的 95\% 区间。}
+
+\subhd{如何比较迁移}
+二维训练与三维训练使用相同的边消息函数。直接迁移不更新权重，微调只额外使用 \(4^3\) 和 \(6^3\) 各 48 张图，混合训练使用全部二维、三维训练数据。三维评估包含 \(4^3\)，因此微调和混合实验中这个尺寸属于已见尺寸、未见具体实例。四维从未用于训练。
+
+{\small\centering\begin{tabularx}{\linewidth}{@{}Xrrr@{}}
+\toprule 测试时的模型设置 & 二维 MAE & 三维 MAE & 四维 MAE\\\midrule
+二维训练，循环 GNN 固定 12 轮 & 0.1590 & 0.0768 & 0.0687\\
+二维训练，循环 GNN 扩展轮数 & 0.1533 & 0.0323 & 0.0329\\
+三维微调，循环 GNN 扩展轮数 & 0.1891 & 0.0393 & 0.0271\\
+混合训练，循环 GNN 扩展轮数 & 0.1327 & 0.0484 & 0.0575\\
+二维训练，神经 BP 扩展轮数 & 0.1661 & 0.0243 & 0.0284\\
+\bottomrule\end{tabularx}\par}
+
+扩展轮数取 \(\max(12,2r_{\max}+4)\)，其中 \(r_{\max}\) 为固定点的最大可达距离。维度提高时，相同节点数往往对应更小的图距离。训练和测试还同时改变了温度、度数和有效连通范围。表内跨列差异不能直接解释为维度的因果效应。四维数据没有用来估计临界指数或验证对数修正。
+\source{artifacts/highdim/curves.csv, artifacts/dimension, artifacts/transfer}
+
+\newpage
+\head{06}{MONTE CARLO}{接受率很高，为什么仍然算得慢}
+从平衡样本随机遮住部分自旋，训练神经 BP 估计条件概率。一次选取一个与当前状态无关的连通块 \(B\)。并行提议将各点条件边缘概率相乘。自回归提议每次生成一个自旋，并把生成值加入下一步条件。两者都用相同的外部自旋、块和顺序重算旧构型的概率。
+\[
+ \log\alpha=\min\!\left(0,-\Delta H/T+
+ \log q_\theta(s_B\mid s_{\bar B})-\log q_\theta(s'_B\mid s_{\bar B})\right).
+\]
+这一步矫正近似提议带来的分布偏差 [6]。每个概率截在 \([10^{-6},1-10^{-6}]\)，并以 10\% 概率改用一次局域热浴扫描。小系统上穷举提议矩阵，核对归一化与逐对详细平衡。
+
+\pic{05_sampling}{5}{Mac 单线程、\(8^2\)、\(T=2.269185\)。右图的圆点对应五个种子，线段终点为中位数。神经方法显示块长 4 的结果。统计包含热化和提议成本，未计入训练时间。}
+
+\subhd{计时与误差诊断}
+初始计时覆盖 \(4^2,8^2\) 和三个温度。随后增加单链长度。第二轮 180 组中有 6 组在 \(T\simeq\tc\) 的能量或 \(|m|\) 上出现 split-\(\widehat R>1.05\)。于是对该温度所有方法独立重跑，每组 8 条链，每条热化 4,096 步，再保留 16,384 步。采用自相关正序列估计每条链的 ESS，然后求和并除以耗时。
+
+最终 60 组的能量与 \(|m|\) 最大 split-\(\widehat R\) 分别为 1.011 和 1.018。带符号的 \(m\) 仍可达 1.549，不能宣称正负磁化相之间已充分混合。自回归四点块的平均接受率为 97.6\%，但中位数只有每秒 1,888 个有效能量样本。Wolff 为 131,644。该设置没有神经采样的训练成本回收点。
+\result{\key{两个速度指标}\quad 第 4 页的任务只返回一张近似均值图。本页要求产生联合分布的构型序列。前者的速度优势不能移用于后者。}
+\source{artifacts/benchmark, artifacts/long, artifacts/critical/benchmark.csv}
+
+\newpage
+\head{07}{INVERSE ISING}{只有快照时，谁和谁直接相连}
+每个数据集含 \(M\) 个二元快照。先计算 \(C=X^\top X/M\)。零场时单自旋的理论均值为零。相关性可以绕过多条路径传播，因此较大的 \(C_{ij}\) 并不保证两个节点之间存在直接相互作用。
+
+\subhd{候选图上如何学习}
+把所有无序节点对都作为候选边。输入包含相关矩阵、收缩逆矩阵、二跳统计量和样本数。边编码器聚合共享端点的消息，并学习四种长度为二的路径权重。读出层对转置取平均，输出对称的边概率和有效耦合。对照模型禁用聚合和路径模块，但保留同样的输入特征。
+
+训练使用 1,200 张图，验证使用 150 张图。测试包括 Erdős--Rényi 随机图、优先连接图、社区图、小世界图、断键方格及只在测试中出现的空手道网络。前五类每图 36 个节点，空手道网络 34 个节点。测试温度有 8 档。每条测试链每隔 8 个 Wolff 簇更新采样一次，四个样本预算使用同一条链的嵌套前缀。
+
+\pic{06_inverse}{6}{各拓扑和温度等权。AP 在每张图上只计算上三角，分数相同的候选边同时进入。右图中高样本量下存在一段宽平台。}
+
+{\small\centering\begin{tabularx}{\linewidth}{@{}Xrrrr@{}}
+\toprule 平均精确率 AP & \(M=50\) & 200 & 1,000 & 5,000\\\midrule
+绝对相关性 & 0.3108 & 0.4741 & 0.6143 & 0.6571\\
+收缩逆矩阵 & 0.3078 & 0.5582 & 0.7766 & 0.8382\\
+L1 伪似然 & 0.2980 & 0.5427 & 0.7837 & \textbf{0.8682}\\
+不聚合消息的边网络 & 0.3446 & 0.6003 & 0.7973 & 0.8437\\
+\key{边级 GNN} & \textbf{0.3669} & \textbf{0.6086} & \textbf{0.7982} & 0.8567\\\bottomrule
+\end{tabularx}\par}
+与 L1 伪似然相比，GNN 在 50 张时的配对 AP 优势为 0.0689，区间 [0.0605, 0.0774]。在 5,000 张时差为 \(-0.0115\)，区间 \([-0.0156,-0.0074]\)。样本预算是原始快照数，存在时间相关性。
+\source{artifacts/inverse/inverse.csv, artifacts/statistics/contrasts.csv}
+
+\newpage
+\head{08}{RECONSTRUCTION}{排在前面，不代表边数猜对了}
+在 Zachary 空手道俱乐部的 34 个节点、78 条无向边上 [9]，取所有真实边的耦合为 1。训练模型只能看到模拟快照。俱乐部成员没有提供这些二元选择，因此实验评估的是已知拓扑的恢复能力。
+
+\subhd{第一轮发现与改进}
+在 \(T=4,M=1{,}000\) 时，原始轨迹上的 AP 为 0.989，但 0.5 阈值只保留了平均 61.2 条边。告诉模型真实边数，可以提高 F1，却破坏了盲测。我们改用新轨迹，在不知道真实边数时直接评估候选图对留出快照的解释能力。
+
+前 75\% 快照供 GNN 排序，跳过约 2\% 快照，再用剩余快照计算各边前缀的平均条件负对数似然。选择损失最小的前缀，包括空图。这里额外知道 \(T\) 和单位正耦合。固定阈值对照能使用全部快照。两种规则均在新轨迹上评价。
+
+\pic{07_karate}{7}{同一批新轨迹，1,000 张快照。右图是 \(T=4\)、种子 11 的留出法结果，72 条命中、4 条误连、6 条漏连。图布局只用于揭晓结果。}
+
+\subhd{恢复的网络能否重现物理响应}
+对每张重建图在新温度 3.5 重新运行 32,768 次测量，计算全部无序点对关联。相同的重建图共用探测结果，探测链使用共同随机数。真图两次独立探测的平均绝对差为 0.0073，可作为采样波动的量级参照。
+\result{\key{温度决定可辨识性}\quad 在 \(T=4\) 时，留出法把 F1 从 0.862 提到 0.937，跨温度响应误差从 0.186 降到 0.062。\(T=0.8\) 时，留出法却平均选出 375.4 条边，响应误差达到 0.478。高度一致的观测无法可靠约束网络密度。}
+\source{artifacts/closure/recovery.csv, artifacts/blind/blind.csv}
+
+\newpage
+\head{09}{ONE GRAPH, THREE TASKS}{涨落峰、慢采样与易反演是否重合}
+前面的预测、采样、反演实验分别适配了各自的任务。直接拿三个实验的峰位相互比较，容易把图结构变化误解为温度效应。为此，本节另取一批图，在同一张图和同一温度上启动三条独立的链。六类图、每类五个种子、20 个温度，共 600 个组合。
+
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item 用 Wolff 估计远距离点对的平均关联和 \( \chi_{|m|}=N\operatorname{Var}(|m|)/T \)。远端指最短距离至少为图直径一半且不少于三跳的连通点对。
+\item 用 Metropolis 估计 \(|m|\) 的统计低效因子 \(n/\mathrm{ESS}\)。单位是扫描次数。这里的峰位与总墙钟时间的峰位可以不同。
+\item 用另一条链得到 1,000 张快照，计算隐藏关系的 AP。把距离最大 AP 不超过 0.01 的温度点作为描述性高分区间。
+\end{itemize}
+\pic{08_coupled}{8}{蓝、红两线分别除以各自的最大值。绿色为原始 AP，灰色为远端平均关联。各曲线先在五个种子间取均值。}
+
+{\small\centering\begin{tabularx}{\linewidth}{@{}Xrrr@{}}
+\toprule 拓扑 & 涨落峰温度 & 低效因子峰温度 & AP 高分区间端点\\\midrule
+断键方格 & 2.00 & 2.00 & 1.80--5.00\\
+随机图 & 2.80 & 3.00 & 3.50--5.00\\
+优先连接图 & 3.00 & 2.60 & 3.00--5.00\\
+社区图 & 2.20 & 1.20 & 3.50--6.00\\
+小世界图 & 2.40 & 1.80 & 2.20--6.00\\
+空手道网络 & 3.75 & 2.80 & 3.75--6.00\\\bottomrule
+\end{tabularx}\par}
+社区图在 1.2 处的低效因子由两个慢混合实例拉高，不能据此断言存在另一个相变。结果支持在多组温度采样后选择反演条件 [7]。这里没有估计无限系统的相变点。
+\source{artifacts/coupled/coupled.csv, artifacts/statistics/peaks.csv}
+
+
+\newpage
+\head{10}{BRIDGE DECOMPOSITION}{一条桥，两个子问题}
+有些图可以把长程传播化成很小的求解任务。设两部分 \(A,B\) 只通过边 \((a,b)\) 相连，耦合为 \(J_b\)。取 \(i\in A,j\in B\)。桥接前两部分独立，单点均值均为零。把多出的一项写成
+\[
+ e^{J_b s_a s_b/T}=\cosh(J_b/T)\left[1+s_a s_b\tanh(J_b/T)\right].
+\]
+分母中的交叉项因翻转对称性消失。分子中含 \(s_i s_j\) 的常数项也消失。于是
+\[
+ \boxed{\quad C_{ij}=C^A_{ia}\,\tanh(J_b/T)\,C^B_{bj}.\quad}
+\]
+同侧的关联不受桥影响。这个公式允许负桥权，且可沿多条串联的桥继续分解。当两个区域还有第二条路径时，程序将它们留在同一个块中。外场破坏上述对称性，当前实现会拒绝使用公式。
+
+\pic{10_bridge}{9}{两块 \(16^2\) 周期晶格，\(T=2\)，弱桥 \(J_b=0.25\)，种子 11。暖色表示响应强。右图在边长、温度和种子间汇总跨区误差。}
+
+\subhd{让模型只解决自己熟悉的问题}
+把两块大小相同的周期方格连接起来。每侧边长取 8、16、32，温度为 1.5、2.0、2.269185、2.6，桥强度为 0.25、1、2。固定点在第一块的中央，连接点在每一块的 0 号格点。程序只从图结构识别割边。每组在完整图上用两条独立 Wolff 链各做 8,192 次随机簇测量。
+
+180 个组合中，方格模型直接应用于整张双区图的远端 MAE 为 0.3427。改为分区求解再解析拼接，远端 MAE 为 0.00313，种子区间为 [0.00272, 0.00353]。两条参考链的全图平均差为 0.0053。这个例子刻意改变了模型的适用几何，不能将误差比值当成任意网络上的加速或精度保证。
+\source{artifacts/bridge/bridges.csv, isinglab/bridges.py}
+
+\newpage
+\head{11}{OBSERVED VOTES}{真实投票中，统计关系能预测什么}
+Voteview 第 117 届美国国会参议院数据含 949 次表决、95,238 条个人记录 [10]。仅将代码 1 和 6 分别映射为赞成与反对，其余视为缺失。训练期出席且明确投票的比例至少 80\% 才纳入面板，共 99 个编号。没有使用党派、姓名、投票概率或议案结果特征。
+
+\key{按日期切分。} 训练 663 次，截止 2022 年 4 月 25 日。验证 140 次，截止 8 月 1 日。测试为 8 月 2 日至 12 月 22 日的 146 次。每次表决随机遮住约 20\% 的有效票，五种掩码各含 2,785 个目标。用同一表决中其余可见的票补全缺失项。缺席者不参与目标损失，缺失的输入不产生相互作用项。
+
+\pic{09_votes}{10}{左图为训练期稀疏 Ising 有效耦合，按首特征向量排序。右图在 38 个测试表决日上做 20,000 次成组配对重采样，误差条为百分位区间。负值表示 GNN 选边模型的对数损失更小。}
+
+{\small\centering\begin{tabularx}{\linewidth}{@{}Xrrr@{}}
+\toprule 方法 & 准确率 & 对数损失 & Brier 分数\\ \midrule
+多数票与平滑 & 60.32\% & 0.6079 & 0.2142\\
+四维低秩补全 & 95.45\% & 0.1343 & 0.0360\\
+逐人逻辑回归 & \textbf{95.52\%} & 0.1339 & 0.0355\\
+稀疏 Ising & 95.47\% & 0.1381 & 0.0365\\
+相关性选边与对称拟合 & 94.86\% & 0.1466 & 0.0401\\
+GNN 选边与对称拟合 & 95.40\% & \textbf{0.1317} & \textbf{0.0353}\\\bottomrule
+\end{tabularx}\par}
+
+固定图密度比较属于探索性补充。GNN 选边减去相关性选边的损失差为 \(-0.01487\)，区间 \([-0.01997,-0.00618]\)。对逻辑回归的差为 \(-0.00213\)，区间 \([-0.00602,0.00445]\)。表决补全不等于提前预测整场表决。共同立场与议题可以造成相关性，无法据此推断人际影响 [8]。
+\source{artifacts/social, artifacts/statistics/vote_by_day.csv, data/S117_votes.csv}
+
+\newpage
+\head{12}{METHODS AND SOURCES}{结果的边界与复现入口}
+\subhd{误差来自哪里}
+前向 MAE 先按图平均，排除固定点，再对温度、断键与尺寸等权汇总。独立的参考链从不同初态开始。1,575 个初测点中有 57 个双链平均差超过 0.02，另 375 个新点中有 5 个超过该值。程序对这些点独立重采样，长度增至原来的 8 倍。双链一致性是诊断量，无法单独证明已达到平衡。
+
+除投票重采样之外，区间基于种子 11、23、37、51、79 的五个均值，以 \(t_4\) 分布计算。一个种子同时决定初始化和部分测试图，训练语料在不同种子之间共享。报告比较的是固定实验协议内的差异。五个种子较少，探索性比较未做多重检验校正。计时是本机观测值，训练和数据生成另计。
+
+\key{受挫相互作用。} 在 \(4^2\) 系统上对照精确的全关联矩阵。相同模型从铁磁换至规则反铁磁，普通 GNN 的平均误差均为 0.0078。随机正负键带来无法用逐点翻转同时消除的冲突，误差升到 0.1394，传统 BP 为 0.0617。这里没有证据支持把铁磁模型直接用于一般自旋玻璃。
+
+\subhd{代码与数据}
+打开 \texttt{IsingLab.html} 即可离线操作。两份笔记本演示消息传递、单桥分解和详细平衡。
+
+\texttt{python scripts/reproduce.py} 运行精简验证。加入 \texttt{--profile research} 可在独立目录重做正式实验。安装和结果索引见项目说明。
+
+\subhd{参考资料与公开数据}
+{\footnotesize\setlength{\parskip}{2.3pt}
+\reference{1}{https://doi.org/10.1103/PhysRev.85.808}{C. N. Yang (1952). The spontaneous magnetization of a two-dimensional Ising model. Physical Review 85, 808.}
+\reference{2}{https://arxiv.org/abs/1202.2838}{D. Chelkak, C. Hongler and K. Izyurov. Conformal invariance of spin correlations in the planar Ising model. arXiv:1202.2838.}
+\reference{3}{https://doi.org/10.1103/PhysRevLett.62.361}{U. Wolff (1989). Collective Monte Carlo updating for spin systems. Physical Review Letters 62, 361.}
+\reference{4}{https://proceedings.mlr.press/v130/garcia-satorras21a.html}{V. Garcia Satorras and M. Welling (2021). Neural enhanced belief propagation on factor graphs. AISTATS.}
+\reference{5}{https://github.com/jkuck/BPNN}{J. Kuck et al. (2020). Belief propagation neural networks. NeurIPS. Authors' implementation.}
+\reference{6}{https://doi.org/10.1103/PhysRevResearch.3.L042024}{D. Wu, R. Rossi and G. Carleo (2021). Unbiased Monte Carlo cluster updates with autoregressive neural networks. Physical Review Research 3, L042024.}
+\reference{7}{https://doi.org/10.1103/PhysRevResearch.4.023240}{V. Ngampruetikorn et al. (2022). Inferring couplings in networks across order-disorder phase transitions. Physical Review Research 4, 023240.}
+\reference{8}{https://arxiv.org/abs/1306.5004}{E. D. Lee, C. P. Broedersz and W. Bialek (2015). Statistical mechanics of the US Supreme Court. Journal of Statistical Physics 160, 275--301.}
+\reference{9}{https://networkx.org/documentation/stable/reference/generated/networkx.generators.social.karate_club_graph.html}{W. W. Zachary (1977). Karate club network. NetworkX distribution, unweighted topology.}
+\reference{10}{https://voteview.com/articles/data_help_votes}{Voteview, UCLA. 117th U.S. Senate member votes and roll calls. Vote code documentation and data.}
+}
+\end{document}

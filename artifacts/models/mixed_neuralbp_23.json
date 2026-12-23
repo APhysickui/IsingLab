@@ -1,0 +1,43 @@
+{
+  "machine": {
+    "os": "Windows",
+    "arch": "AMD64",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "utc": "2026-12-23T02:04:29Z",
+    "source": {
+      "__init__.py": "3af513834658",
+      "data.py": "9f5bf5ffdb43",
+      "graph.py": "04a66a41ba68",
+      "io.py": "2c79a21ad211",
+      "models.py": "ccb86b5078c6",
+      "phase.py": "e1e2bba38d22",
+      "physics.py": "683751c5079d",
+      "train.py": "5b02cbca3d1d"
+    },
+    "torch": "2.13.0",
+    "cuda": "12.8",
+    "threads": 2,
+    "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU"
+  },
+  "device": "cuda",
+  "cfg": {
+    "width": 24,
+    "steps": 12,
+    "iterations": 1500,
+    "batch": 48,
+    "lr": 0.003,
+    "validate_every": 100
+  },
+  "seed": 23,
+  "extra": {
+    "base_train.npz": "1c490251db2712538c9a9740ae3f3e938372cc742cfd272155a0ffd6c75a7a8a",
+    "three_train.npz": "9d82ed1ae897cc358fa83edb97071f0135097b98b5a85c5f34470e96f992ad28",
+    "base_val.npz": "72e9ae28a92484969af970c5f273ff9599ed0238bd4331b08bca43fb8fac4821",
+    "three_val.npz": "22065ec8889e7b804d470e234457c109482565fc0f9a6efd9333f3a1b8a09e5f"
+  },
+  "parameters": 386,
+  "best_score": 0.09195030629634857,
+  "seconds": 52.14371540000138,
+  "peak_memory": 68433408
+}

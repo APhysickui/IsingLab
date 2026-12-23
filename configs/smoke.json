@@ -1,0 +1,9 @@
+{
+ "seeds":[11],
+ "phase":{"sizes":[4,8],"temperatures":[1.8,2.2691853142,3.0],"samples":256},
+ "data":{"sizes":[[4,2],[6,2]],"count":24,"val_count":8,"samples":96,"masks":3},
+ "fit":{"width":12,"steps":6,"iterations":25,"batch":8,"lr":0.004,"validate_every":5},
+ "inverse":{"train":60,"validate":16,"iterations":30,"batch":8,"n":36,"sizes":[50,200],"temperatures":[1.4,2.4,4.0]},
+ "transfer":{"sizes":[[8,2],[4,3],[4,4]],"drop":[0,0.2],"reduced":[0.8,1,1.3],"samples":256},
+ "benchmark":{"sizes":[4],"temperatures":[2.2691853142],"blocks":[4],"chains":8,"samples":64,"warm":16}
+}

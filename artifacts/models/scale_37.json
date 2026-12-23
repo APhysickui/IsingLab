@@ -1,0 +1,37 @@
+{
+  "seed": 37,
+  "best": 0.025428416207432747,
+  "steps": 1200,
+  "source": "1c490251db2712538c9a9740ae3f3e938372cc742cfd272155a0ffd6c75a7a8a",
+  "seconds": 7.730410292000002,
+  "machine": {
+    "os": "Darwin",
+    "arch": "arm64",
+    "python": "3.9.25",
+    "numpy": "2.0.1",
+    "utc": "2026-12-23T02:08:18Z",
+    "source": {
+      "__init__.py": "3af513834658",
+      "data.py": "9f5bf5ffdb43",
+      "gpucheck.py": "cafe62dd5855",
+      "graph.py": "04a66a41ba68",
+      "invdata.py": "bcf470a9dc50",
+      "inverse.py": "11704b41ed6d",
+      "io.py": "2c79a21ad211",
+      "models.py": "ccb86b5078c6",
+      "phase.py": "e1e2bba38d22",
+      "physics.py": "683751c5079d",
+      "proposals.py": "886f9feebf8a",
+      "reference.py": "2f7c0ae88244",
+      "samplebench.py": "8880b9fc3eb3",
+      "scaling.py": "4469c2e97252",
+      "train.py": "5b02cbca3d1d",
+      "transfer.py": "d1bee456ab10",
+      "votes.py": "44b6ce50a863"
+    },
+    "torch": "2.8.0",
+    "cuda": null,
+    "threads": 1,
+    "gpu": null
+  }
+}

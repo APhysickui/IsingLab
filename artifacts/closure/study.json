@@ -1,0 +1,14 @@
+{
+  "probe_T": 3.5,
+  "independent_mc_mae": 0.007256873363692067,
+  "unique_graphs": 603,
+  "runs": 640,
+  "samples": 32768,
+  "seeds": [
+    11,
+    23,
+    37,
+    51,
+    79
+  ]
+}

@@ -1,0 +1,9 @@
+*.csv -text whitespace=cr-at-eol
+*.npz binary
+*.pt binary
+*.pdf binary
+*.png binary
+web/results.js linguist-generated=true
+IsingLab.html linguist-generated=true
+docs/index.html linguist-generated=true
+artifacts/models/*.json -text whitespace=cr-at-eol

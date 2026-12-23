@@ -1,0 +1,104 @@
+{
+  "cfg": {
+    "seeds": [
+      11,
+      23,
+      37,
+      51,
+      79
+    ],
+    "samples": 8192,
+    "axes": [
+      {
+        "d": 3,
+        "L": [
+          4,
+          8,
+          12,
+          16
+        ],
+        "T": [
+          3.6,
+          4.0,
+          4.2,
+          4.32,
+          4.4,
+          4.44,
+          4.48,
+          4.5,
+          4.512,
+          4.53,
+          4.56,
+          4.6,
+          4.68,
+          4.8,
+          5.1,
+          5.5
+        ]
+      },
+      {
+        "d": 4,
+        "L": [
+          4,
+          6,
+          8,
+          10
+        ],
+        "T": [
+          5.5,
+          6.0,
+          6.25,
+          6.4,
+          6.51,
+          6.58,
+          6.62,
+          6.66,
+          6.68,
+          6.7,
+          6.72,
+          6.76,
+          6.82,
+          6.95,
+          7.2,
+          7.6
+        ]
+      }
+    ]
+  },
+  "seconds": 334.489103292,
+  "machine": {
+    "os": "Darwin",
+    "arch": "arm64",
+    "python": "3.9.25",
+    "numpy": "2.0.1",
+    "utc": "2026-12-23T02:57:38Z",
+    "source": {
+      "__init__.py": "3af513834658",
+      "__main__.py": "a2dcbde0cfef",
+      "blind.py": "d44e1cc8bd53",
+      "closure.py": "83fb0b5ec888",
+      "coupled.py": "d211139bf89a",
+      "data.py": "9f5bf5ffdb43",
+      "gpucheck.py": "cafe62dd5855",
+      "graph.py": "04a66a41ba68",
+      "highdim.py": "89d52a6811ce",
+      "invdata.py": "bcf470a9dc50",
+      "inverse.py": "11704b41ed6d",
+      "io.py": "2c79a21ad211",
+      "latency.py": "7f208a2d9792",
+      "models.py": "ccb86b5078c6",
+      "phase.py": "66118e37c6b7",
+      "physics.py": "12f0c4e4a985",
+      "proposals.py": "75dba5ce2d61",
+      "publish.py": "b47422dd53e2",
+      "reference.py": "2f7c0ae88244",
+      "samplebench.py": "687e755346dd",
+      "scaling.py": "a89a430c202e",
+      "signed.py": "d98b60261049",
+      "statistics.py": "752c0df86170",
+      "train.py": "5b02cbca3d1d",
+      "transfer.py": "d1bee456ab10",
+      "votes.py": "f976c206ba6b"
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "settings": {
+    "sizes": [
+      [
+        4,
+        3
+      ],
+      [
+        6,
+        3
+      ]
+    ],
+    "count": 512,
+    "val_count": 96,
+    "samples": 512,
+    "masks": 6
+  },
+  "machine": {
+    "os": "Darwin",
+    "arch": "arm64",
+    "python": "3.9.25",
+    "numpy": "2.0.1",
+    "utc": "2026-12-23T01:38:11Z",
+    "source": {
+      "__init__.py": "3af513834658",
+      "data.py": "9f5bf5ffdb43",
+      "graph.py": "04a66a41ba68",
+      "io.py": "2c79a21ad211",
+      "phase.py": "e1e2bba38d22",
+      "physics.py": "683751c5079d"
+    }
+  },
+  "backend": "native",
+  "files": {
+    "three_train.npz": "9d82ed1ae897cc358fa83edb97071f0135097b98b5a85c5f34470e96f992ad28",
+    "three_val.npz": "22065ec8889e7b804d470e234457c109482565fc0f9a6efd9333f3a1b8a09e5f"
+  },
+  "seconds": 3.952927167
+}
